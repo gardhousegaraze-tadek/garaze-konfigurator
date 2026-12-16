@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/* Gard House: czcionki Heebo (tekst) i Mukta (nagłówki), szałwiowe szarości i zielony akcent zamiast pomarańczu. */
+@theme {
+  --font-sans: "Heebo", Arial, Helvetica, sans-serif;
+  --font-display: "Mukta", "Heebo", Arial, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, monospace;
+  --color-zinc-50: #f6f8f4;
+  --color-zinc-100: #eef2ea;
+  --color-zinc-200: #dfe6d9;
+  --color-zinc-300: #c8d2c0;
+  --color-zinc-400: #98a690;
+  --color-zinc-500: #6c7a66;
+  --color-zinc-600: #535e54;
+  --color-zinc-700: #3d483f;
+  --color-zinc-800: #29322b;
+  --color-zinc-900: #1b211d;
+  --color-zinc-950: #111612;
+  --color-orange-50: #eef5ea;
+  --color-orange-100: #dfeed7;
+  --color-orange-200: #cfe3c4;
+  --color-orange-300: #a9cf98;
+  --color-orange-400: #74ad5f;
+  --color-orange-500: #4e883b;
+  --color-orange-600: #437c31;
+  --color-orange-700: #2f5e22;
+  --color-orange-800: #264d1c;
+  --color-orange-900: #1f3f17;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+/* Konfigurator ma jasny interfejs: tryb ciemny systemu nie może rozjaśniać tekstu w polach. */
+:root { color-scheme: light; }
+input, select, textarea { color: #1b211d; }
+input::placeholder, textarea::placeholder { color: #6c7a66; opacity: 1; }
+input:disabled, select:disabled, textarea:disabled { color: #3f3f46; -webkit-text-fill-color: #3f3f46; }
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: "Heebo", Arial, Helvetica, sans-serif;
+}
+
+.garage-configurator h1, .garage-configurator h2, .garage-configurator h3, .font-display { font-family: var(--font-display); letter-spacing: -0.01em; }
+.garage-configurator { --theme-dark: #2f5e22; --brand-accent: #e3a008; }
+/* Zaokrąglone, „miękkie” przyciski jak na gard-house.pl */
+.gh-pill { border-radius: 9999px; }
+
+@media (max-width: 767px) {
+  .garage-configurator input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+  .garage-configurator select, .garage-configurator textarea { font-size:16px; min-height:44px; }
+  .garage-configurator button { min-height:44px; }
+  .garage-configurator input[type="range"] { min-height:32px; }
+  .garage-configurator input[type="number"] { min-width:88px; }
+}
