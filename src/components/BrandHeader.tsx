@@ -18,9 +18,9 @@ export default function BrandHeader() {
       <div className="flex shrink-0 items-center gap-1.5">
         {BRAND.phones.map((phone, index) => (
           <a key={phone.tel} href={`tel:${phone.tel}`} title={`${phone.label}: ${phone.display}`}
-            className={`items-center gap-1.5 rounded-full border border-[#cfe3c4] bg-white px-3 py-1.5 text-[11px] font-bold text-[var(--theme-dark)] transition-colors hover:border-[var(--theme)] ${index === 0 ? 'flex' : 'hidden lg:flex'}`}>
+            className={`items-center gap-1.5 rounded-full border border-[#cfe3c4] bg-white px-3 py-1.5 text-[11px] font-bold text-[var(--theme-dark)] transition-colors hover:border-[var(--theme)] ${index === 0 ? 'flex' : 'hidden 2xl:flex'}`}>
             <Phone size={13} className="text-[var(--theme)]" />
-            <span className="hidden xl:inline">{phone.label}</span>
+            <span className="hidden 2xl:inline">{phone.label}</span>
             <span>{phone.display}</span>
           </a>
         ))}
