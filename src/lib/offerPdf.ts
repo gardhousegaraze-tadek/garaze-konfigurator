@@ -10,7 +10,7 @@ import {
 } from './offerPdfLayout';
 
 export interface OfferCustomer {
-  brand: 'gardhouse' | 'staleuro';
+  brand: 'gardhouse';
   name: string;
   company: string;
   email: string;
@@ -507,8 +507,8 @@ export async function generateOfferPdf(input: OfferPdfInput, options: OfferPdfOp
   const validUntil = new Date(createdAt);
   validUntil.setDate(validUntil.getDate() + input.customer.validDays);
   const formatDate = (date: Date) => date.toLocaleDateString('pl-PL', { timeZone: 'Europe/Warsaw' });
-  const brand = input.customer.brand === 'staleuro' ? 'STAL EURO' : 'GARD HOUSE';
-  const accent = input.customer.brand === 'staleuro' ? '#dc2626' : '#ea580c';
+  const brand = 'GARD HOUSE';
+  const accent = '#437c31';
   const layout = createOfferLayout(doc, brand, input.offerNumber, accent, isTrash ? 'OFERTA WIATY ŚMIETNIKOWEJ' : 'OFERTA GARAŻU');
   const carportWidth = getCarportWidthCm(config);
   const color = (id: string) => safeText(input.colorLabels[id] || id, 180);
@@ -925,12 +925,12 @@ function downloadPdf(blob: Blob, fileName: string) {
   window.setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
 }
 
-export async function generateDrawingPdf(config: GarageConfig, options: { brand?: 'staleuro' | 'gardhouse'; download?: boolean } = {}) {
+export async function generateDrawingPdf(config: GarageConfig, options: { brand?: 'gardhouse'; download?: boolean } = {}) {
   const { jsPDF } = await import('jspdf');
   const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true, putOnlyUsedFonts: true });
   await loadOfferFonts(doc);
-  const brand = options.brand === 'gardhouse' ? 'GARD HOUSE' : 'STAL EURO';
-  const accent = options.brand === 'gardhouse' ? '#437c31' : '#dc2626';
+  const brand = 'GARD HOUSE';
+  const accent = '#437c31';
   const created = new Date().toLocaleDateString('pl-PL', { timeZone: 'Europe/Warsaw' });
   const layout = createOfferLayout(doc, brand, created, accent, 'RYSUNEK TECHNICZNY', 'Data');
   doc.setProperties({ title: `${brand} - rysunek techniczny`, subject: 'Rzut i elewacje garażu z wymiarami', author: brand, creator: 'Konfigurator obiektów' });
@@ -971,12 +971,12 @@ export interface VisualizationInternal {
   materials: { title: string; rows: [string, string][] }[];
 }
 
-export async function generateVisualizationPdf(config: GarageConfig, shots: VisualizationPdfShot[], options: { brand?: 'staleuro' | 'gardhouse'; colorLabel?: (id?: string) => string; download?: boolean; quote?: VisualizationQuote; internal?: VisualizationInternal } = {}) {
+export async function generateVisualizationPdf(config: GarageConfig, shots: VisualizationPdfShot[], options: { brand?: 'gardhouse'; colorLabel?: (id?: string) => string; download?: boolean; quote?: VisualizationQuote; internal?: VisualizationInternal } = {}) {
   const { jsPDF } = await import('jspdf');
   const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true, putOnlyUsedFonts: true });
   await loadOfferFonts(doc);
-  const brand = options.brand === 'gardhouse' ? 'GARD HOUSE' : 'STAL EURO';
-  const accent = options.brand === 'gardhouse' ? '#437c31' : '#dc2626';
+  const brand = 'GARD HOUSE';
+  const accent = '#437c31';
   const created = new Date().toLocaleDateString('pl-PL', { timeZone: 'Europe/Warsaw' });
   const internal = options.internal;
   const layout = internal

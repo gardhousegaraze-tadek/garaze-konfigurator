@@ -20,4 +20,4 @@ export const BRAND = {
   ],
 };
 
-export type BrandId = 'gardhouse' | 'staleuro';
+export type BrandId = 'gardhouse';

@@ -7,9 +7,10 @@ import type { OfferCustomer } from './offerPdf';
 let prefill: Partial<OfferCustomer> = {};
 let defaultBrand: OfferCustomer['brand'] = 'gardhouse';
 
+// Ta kopia konfiguratora działa tylko dla Gard House – marka domyślna nie zależy od adresu strony.
 export function setOfferDefaults(siteUrl?: string | null) {
-  try { if (siteUrl && /staleuro/i.test(new URL(siteUrl).hostname)) defaultBrand = 'staleuro'; }
-  catch { /* zostaje domyślna marka */ }
+  void siteUrl;
+  defaultBrand = 'gardhouse';
 }
 
 /** Odczytuje base64(JSON) z parametru adresu; niepoprawne dane są ignorowane. */
@@ -19,7 +20,7 @@ export function setOfferPrefillFromParam(raw: string | null) {
     const data = JSON.parse(decodeURIComponent(escape(window.atob(raw)))) as Record<string, unknown>;
     const text = (key: string, max: number) => typeof data[key] === 'string' ? (data[key] as string).slice(0, max) : undefined;
     prefill = {
-      brand: data.brand === 'staleuro' ? 'staleuro' : data.brand === 'gardhouse' ? 'gardhouse' : undefined,
+      brand: data.brand === 'gardhouse' ? 'gardhouse' : undefined,
       name: text('name', 120), email: text('email', 160), phone: text('phone', 40),
       address: text('address', 240), notes: text('notes', 1200),
     };
