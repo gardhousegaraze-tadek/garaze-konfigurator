@@ -149,7 +149,7 @@ const fullConfig={...base,buildingMaterial:'pir',width:3000,length:3000,applyCol
   elements:[{id:'light',type:'skylight',wall:'front',x:0,y:200,width:2800,height:30}]};
 test('draft and project files round trip 30m PIR, wood and wide skylights', () => {
   const entries=new Map();const local={getItem:k=>entries.get(k)||null,setItem:(k,v)=>entries.set(k,v)};
-  const key=storage.projectStorageKey('https://konfigurator.staleuro.pl/konfigurator',false);
+  const key=storage.projectStorageKey('https://konfigurator.gard-house.pl/konfigurator',false);
   storage.writeDraft(local,key,fullConfig);
   assert.deepEqual(storage.readDraft(local,key),fullConfig);
   const project={version:1,id:'saved',name:'Garaż domu',savedAt:'2026-10-08',config:fullConfig};
@@ -157,7 +157,7 @@ test('draft and project files round trip 30m PIR, wood and wide skylights', () =
   local.setItem(key+':saved',JSON.stringify([project,{version:1,config:{width:9999}}]));
   assert.deepEqual(storage.readSavedProjects(local,key),[project]);
   assert.notEqual(key,storage.projectStorageKey('https://gard-house.pl',false));
-  assert.notEqual(key,storage.projectStorageKey('https://konfigurator.staleuro.pl',true));
+  assert.notEqual(key,storage.projectStorageKey('https://konfigurator.gard-house.pl',true));
   local.setItem(key+':draft','broken'); assert.equal(storage.readDraft(local,key),null);
   for(const config of [{...fullConfig,width:3001},{...fullConfig,height:351},{...fullConfig,elements:[...fullConfig.elements,...fullConfig.elements]}]) {
     assert.throws(()=>storage.parseProjectFile(JSON.stringify({...project,config})));

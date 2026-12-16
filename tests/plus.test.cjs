@@ -42,9 +42,9 @@ test('offer prefill reads customer data and default brand', () => {
   global.escape = s => s.replace(/[^\w.@*+\-/]/g, ch => ch.charCodeAt(0) < 256 ? '%' + ch.charCodeAt(0).toString(16).padStart(2, '0').toUpperCase() : '%u' + ch.charCodeAt(0).toString(16).toUpperCase().padStart(4, '0'));
   const prefill = load('src/lib/offerPrefill.ts');
   const empty = { brand: 'gardhouse', name: '', company: '', email: '', phone: '', address: '', notes: '', validDays: 14, arUrl: '' };
-  prefill.setOfferDefaults('https://konfigurator.staleuro.pl/wyceny/');
-  assert.equal(prefill.offerInitialCustomer(empty).brand, 'staleuro');
-  const raw = Buffer.from(JSON.stringify({ name: 'Łukasz Żak', email: 'l@z.pl', phone: '600', address: 'Polna 1, 30-001 Kraków', notes: 'Podłoże: Kostka brukowa', brand: 'staleuro' }), 'utf8').toString('base64');
+  prefill.setOfferDefaults('https://konfigurator.gard-house.pl/wyceny/');
+  assert.equal(prefill.offerInitialCustomer(empty).brand, 'gardhouse');
+  const raw = Buffer.from(JSON.stringify({ name: 'Łukasz Żak', email: 'l@z.pl', phone: '600', address: 'Polna 1, 30-001 Kraków', notes: 'Podłoże: Kostka brukowa', brand: 'gardhouse' }), 'utf8').toString('base64');
   prefill.setOfferPrefillFromParam(raw);
   const customer = prefill.offerInitialCustomer(empty);
   assert.equal(customer.name, 'Łukasz Żak');
