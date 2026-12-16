@@ -258,6 +258,7 @@ function sq_quote_request() {
     $sent_customer = sq_send_customer_email($quote_id);
     update_post_meta($quote_id, '_sq_mail_company', $sent_company ? 1 : 0);
     update_post_meta($quote_id, '_sq_mail_customer', $sent_customer ? 1 : 0);
+    if (!$sent_company || !$sent_customer) update_post_meta($quote_id, '_sq_mail_error', sq_last_mail_error_text());
 
     // Zapytanie jest zapisane w panelu, więc nawet przy problemie z pocztą nie przepada.
     wp_send_json(array('ok' => true, 'id' => (int) $quote_id, 'confirmation' => $sent_customer));

@@ -109,6 +109,8 @@ function sq_quote_details_box($post) {
     if ($price > 0) $internal[] = array('Cena z cennika', number_format_i18n(round($price)) . ' zł (klient jej nie widział)');
     $internal[] = array('E-mail do firmy', get_post_meta($post->ID, '_sq_mail_company', true) ? 'wysłany' : 'nie udało się wysłać');
     $internal[] = array('Potwierdzenie dla klienta', get_post_meta($post->ID, '_sq_mail_customer', true) ? 'wysłane' : 'nie udało się wysłać');
+    $mail_error = (string) get_post_meta($post->ID, '_sq_mail_error', true);
+    if ($mail_error !== '') $internal[] = array('Powód błędu poczty', $mail_error);
     $offer = (int) get_post_meta($post->ID, '_sq_offer_id', true);
     if ($offer) $internal[] = array('Oferta', (string) get_post_meta($post->ID, '_sq_offer_number', true));
     echo '<p style="font-size:14px"><strong>' . esc_html((string) get_post_meta($post->ID, '_sq_summary', true)) . '</strong></p>';
