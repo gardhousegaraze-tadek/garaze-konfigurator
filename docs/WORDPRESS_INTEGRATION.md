@@ -3,10 +3,10 @@
 ## Zmienne środowiskowe Vercel
 
 ```env
-NEXT_PUBLIC_WORDPRESS_ORIGINS=https://konfigurator.staleuro.pl
-WP_ALLOWED_ORIGINS=https://konfigurator.staleuro.pl
-WP_URL=https://konfigurator.staleuro.pl
-WP_ADMIN_URL=https://konfigurator.staleuro.pl/wp-admin/admin.php?page=garage-orders
+NEXT_PUBLIC_WORDPRESS_ORIGINS=https://konfigurator.gard-house.pl
+WP_ALLOWED_ORIGINS=https://konfigurator.gard-house.pl
+WP_URL=https://konfigurator.gard-house.pl
+WP_ADMIN_URL=https://konfigurator.gard-house.pl/wp-admin/admin.php?page=garage-orders
 ```
 
 Lista może zawierać kilka adresów rozdzielonych przecinkami. W produkcji nie należy
@@ -24,7 +24,7 @@ offer_mode=1
 Przykład:
 
 ```text
-https://ADRES-VERCEL/?load_config=...&store_url=https%3A%2F%2Fkonfigurator.staleuro.pl&offer_mode=1
+https://ADRES-VERCEL/?load_config=...&store_url=https%3A%2F%2Fkonfigurator.gard-house.pl&offer_mode=1
 ```
 
 W tym trybie przycisk zakupu zostaje zastąpiony przyciskiem „Przygotuj ofertę”.
