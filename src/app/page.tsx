@@ -436,13 +436,13 @@ export default function Home() {
     setPdfBusy(true);
     try {
       const { generateDrawingPdf } = await import('@/lib/offerPdf');
-      await generateDrawingPdf(config, { brand: /staleuro/i.test(storeUrl || appData?.storeUrl || '') ? 'staleuro' : 'gardhouse' });
+      await generateDrawingPdf(config, { brand: 'gardhouse' });
     } catch (error) {
       console.error(error);
       alert('Nie udało się przygotować rysunku PDF. Spróbuj ponownie.');
     } finally { setPdfBusy(false); }
   };
-  const pdfBrand = (): 'staleuro' | 'gardhouse' => /staleuro/i.test(storeUrl || appData?.storeUrl || '') ? 'staleuro' : 'gardhouse';
+  const pdfBrand = (): 'gardhouse' => 'gardhouse';
   const downloadBlob = (blob: Blob, name: string) => {
     const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = name; link.click();
     window.setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
