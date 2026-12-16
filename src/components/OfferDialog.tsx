@@ -128,7 +128,6 @@ export default function OfferDialog({ productType = 'garage', config, estimatedP
           <label className="text-sm font-bold md:col-span-2">Marka na ofercie
             <select value={customer.brand} onChange={event => updateCustomer('brand', event.target.value as OfferCustomer['brand'])} className="mt-2 w-full rounded-xl border border-zinc-300 bg-white px-4 py-3 font-normal outline-none focus:border-orange-500">
               <option value="gardhouse">Gard House</option>
-              <option value="staleuro">StalEuro</option>
             </select>
           </label>
           <section className="rounded-2xl border border-zinc-200 bg-zinc-50 p-4 md:col-span-2">
