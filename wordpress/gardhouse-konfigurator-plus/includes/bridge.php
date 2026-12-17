@@ -52,13 +52,19 @@ function sq_bridge_script() {
       stats.append('action', 'sq_stat');
       stats.append('events', JSON.stringify(data.events.slice(0, 20)));
       // Te same zdarzenia dla Google Tag Managera (działa dopiero po zgodzie na statystyki).
+      // Obiekty {event: …} czyta Tag Manager, a gtag('event', …) – tag Google (GA4).
       window.dataLayer = window.dataLayer || [];
+      var gtagEvent = function () { window.dataLayer.push(arguments); };
       data.events.slice(0, 20).forEach(function (item) {
         var name = String((item && item.name) || '').replace(/[^a-z_]/g, '').slice(0, 30);
         if (!name) return;
         var label = String((item && item.label) || '').slice(0, 100);
         window.dataLayer.push({ event: 'konfigurator_' + name, konfigurator_event: name, konfigurator_label: label });
-        if (name === 'quote_sent') window.dataLayer.push({ event: 'generate_lead', konfigurator_label: label });
+        gtagEvent('event', 'konfigurator_' + name, { konfigurator_label: label });
+        if (name === 'quote_sent') {
+          window.dataLayer.push({ event: 'generate_lead', konfigurator_label: label });
+          gtagEvent('event', 'generate_lead', { konfigurator_label: label, lead_source: 'konfigurator' });
+        }
       });
       if (!(navigator.sendBeacon && navigator.sendBeacon(url, stats))) {
         fetch(url, { method: 'POST', body: stats, credentials: 'same-origin', keepalive: true }).catch(function () {});

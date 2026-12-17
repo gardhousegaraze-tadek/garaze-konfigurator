@@ -37,6 +37,13 @@ function sq_gtm_head() {
     }
 }
 
+// Weryfikacja Google Search Console (metatag „google-site-verification”).
+add_action('wp_head', 'sq_search_console_meta', 0);
+function sq_search_console_meta() {
+    $code = preg_replace('/[^A-Za-z0-9_\-]/', '', (string) get_option('sq_gsc_code', ''));
+    if ($code !== '') echo '<meta name="google-site-verification" content="' . esc_attr($code) . '" data-sq-necessary />' . "\n";
+}
+
 add_action('wp_body_open', 'sq_gtm_body', 1);
 function sq_gtm_body() {
     if (is_admin()) return;

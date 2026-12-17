@@ -55,6 +55,9 @@ function sq_mail_page() {
         update_option('sq_mail_from', $from, false);
         $gtm = sanitize_text_field(wp_unslash((string) ($_POST['sq_gtm_id'] ?? '')));
         update_option('sq_gtm_id', function_exists('sq_gtm_ids') ? implode(', ', sq_gtm_ids($gtm)) : '', false);
+        $gsc = (string) wp_unslash($_POST['sq_gsc_code'] ?? '');
+        if (preg_match('/content=["\']([^"\']+)["\']/', $gsc, $m)) $gsc = $m[1];
+        update_option('sq_gsc_code', preg_replace('/[^A-Za-z0-9_\-]/', '', $gsc), false);
         $notice = '<div class="notice notice-success"><p>Zapisano ustawienia poczty.</p></div>';
     }
     if (isset($_POST['sq_mail_test']) && check_admin_referer('sq_mail_settings')) {
@@ -70,6 +73,7 @@ function sq_mail_page() {
     wp_nonce_field('sq_mail_settings');
     echo '<table class="form-table"><tr><th><label for="sq_quote_email">Zapytania przychodzą na</label></th><td><input type="email" class="regular-text" id="sq_quote_email" name="sq_quote_email" value="' . esc_attr(sq_company_email()) . '"></td></tr>';
     echo '<tr><th><label for="sq_gtm_id">Google Tag Manager</label></th><td><input type="text" class="regular-text" id="sq_gtm_id" name="sq_gtm_id" value="' . esc_attr(function_exists('sq_gtm_id') ? sq_gtm_id() : '') . '" placeholder="GTM-XXXXXXX, GTM-YYYYYYY"><p class="description">Jeden lub kilka kontenerów (oddziel przecinkami). Uruchamiają się dopiero po zgodzie na statystyki. Puste = wyłączone.</p></td></tr>';
+    echo '<tr><th><label for="sq_gsc_code">Google Search Console</label></th><td><input type="text" class="regular-text" id="sq_gsc_code" name="sq_gsc_code" value="' . esc_attr((string) get_option('sq_gsc_code', '')) . '" placeholder="kod z metatagu google-site-verification"><p class="description">Wklej cały metatag z Search Console albo sam kod z „content”.</p></td></tr>';
     echo '<tr><th><label for="sq_mail_from">Nadawca maili</label></th><td><input type="email" class="regular-text" id="sq_mail_from" name="sq_mail_from" value="' . esc_attr(sq_mail_from_address()) . '" placeholder="np. konfigurator@konfigurator.gard-house.pl"><p class="description">Musi to być istniejąca skrzynka na tym serwerze (w panelu hostingu). Puste = domyślny adres WordPressa: ' . esc_html('wordpress@' . wp_parse_url(home_url(), PHP_URL_HOST)) . '.</p></td></tr></table>';
     echo '<p><button class="button button-primary" name="sq_mail_save" value="1">Zapisz</button> <button class="button" name="sq_mail_test" value="1">Wyślij mail testowy</button></p></form>';
     if (is_array($last) && !empty($last['message'])) {
