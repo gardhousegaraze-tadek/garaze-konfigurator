@@ -51,6 +51,15 @@ function sq_bridge_script() {
       var stats = new FormData();
       stats.append('action', 'sq_stat');
       stats.append('events', JSON.stringify(data.events.slice(0, 20)));
+      // Te same zdarzenia dla Google Tag Managera (działa dopiero po zgodzie na statystyki).
+      window.dataLayer = window.dataLayer || [];
+      data.events.slice(0, 20).forEach(function (item) {
+        var name = String((item && item.name) || '').replace(/[^a-z_]/g, '').slice(0, 30);
+        if (!name) return;
+        var label = String((item && item.label) || '').slice(0, 100);
+        window.dataLayer.push({ event: 'konfigurator_' + name, konfigurator_event: name, konfigurator_label: label });
+        if (name === 'quote_sent') window.dataLayer.push({ event: 'generate_lead', konfigurator_label: label });
+      });
       if (!(navigator.sendBeacon && navigator.sendBeacon(url, stats))) {
         fetch(url, { method: 'POST', body: stats, credentials: 'same-origin', keepalive: true }).catch(function () {});
       }
