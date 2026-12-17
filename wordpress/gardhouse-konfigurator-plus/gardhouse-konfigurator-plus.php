@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Gard House – konfigurator plus
  * Description: Zapytania o wycenę z konfiguratora (lista ze statusami, potwierdzenie dla klienta, oferta jednym kliknięciem, odległość montażu), statystyki konfiguratora bez cookies oraz zgody na pliki cookies.
- * Version: 1.0.3
+ * Version: 1.0.4
  * Author: Gard House
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -11,7 +11,7 @@
 
 if (!defined('ABSPATH')) exit;
 
-define('SQ_VERSION', '1.0.3');
+define('SQ_VERSION', '1.0.4');
 define('SQ_DIR', plugin_dir_path(__FILE__));
 define('SQ_COMPANY_EMAIL_DEFAULT', 'gorlice@gard-house.pl');
 
